@@ -4,13 +4,28 @@
 [![Project Page](https://img.shields.io/badge/%20Project%20Page-coming%20soon-green)]()
 [![Paper](https://img.shields.io/badge/%20Paper%20-coming%20soon-green)]()
 
+- Compact model size (0.5B)
+- Emotional and paralinguistic controls via \(tags\)
+- Supports streaming for low-latency use cases
+- Instant voice cloning
 
-## Key Features
+Supported tags: `(neutral)`, `(happy)`, `(sad)`, `(angry)`, `(surprised)`, `(disgusted)`, `(fearful)`, `(giggle)`, `(gasp)`, `(exhale)`, `(laugh)`, `(chuckle)`, `(sign)`
 
-- Best-in-class realism for its size - produces natural, ultra-realistic voices that sound human
-- Instant voice cloning - create your own speaker with as little as 3 seconds of audio
-- Simple LM + codec architecture built off a 0.5B backbone - the sweet spot between speed, size, and quality for real-world applications
-- Emotional and paralinguistic controls
+```python
+from neuttsair.neutts_simple import NeuTTSAir
+import soundfile as sf
+
+tts = NeuTTSAir(backbone_repo="BarryFutureman/NeuTTS-Express", backbone_device="cuda",
+                codec_repo="neuphonic/distill-neucodec", codec_device="cuda")
+input_text = "I just got the best news ever (giggle), and I couldn't be happier!"
+start_time = time.time()
+wav = tts.infer(input_text)
+end_time = time.time()
+
+sf.write("output.wav", wav, 24000)
+```
+
+Higher `temperature`, `top-p`, `top-k` is recommended.
 
 ## Get Started
 
@@ -63,33 +78,6 @@ Run the basic example script to synthesize speech:
 ```bash
 python -m demo_webui.py
 ```
-
-## Preparing References for Cloning
-
-NeuTTS Air requires two inputs:
-
-1. A reference audio sample (`.wav` file)
-2. A text string
-
-The model then synthesises the text as speech in the style of the reference audio. This is what enables NeuTTS Air’s instant voice cloning capability.
-
-### Example Reference Files
-
-You can find some ready-to-use samples in the `examples` folder:
-
-- `samples/dave.wav`
-- `samples/jo.wav`
-
-### Guidelines for Best Results
-
-For optimal performance, reference audio samples should be:
-
-1. **Mono channel**
-2. **16-44 kHz sample rate**
-3. **3–15 seconds in length**
-4. **Saved as a `.wav` file**
-5. **Clean** — minimal to no background noise
-6. **Natural, continuous speech** — like a monologue or conversation, with few pauses, so the model can capture tone effectively
 
 ## Disclaimer
 
