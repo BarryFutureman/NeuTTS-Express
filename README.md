@@ -1,8 +1,8 @@
 # NeuTTS Express
 
-[![Model](https://img.shields.io/badge/🤗%20Hugging%20Face-blue)](https://huggingface.co/Supertone/supertonic)
-[![Project Page](https://img.shields.io/badge/%20Project%20Page-coming%20soon-green)]()
-[![Paper](https://img.shields.io/badge/%20Paper%20-coming%20soon-green)]()
+[![Model](https://img.shields.io/badge/🤗%20Hugging%20Face-blue)](https://huggingface.co/BarryFutureman/NeuTTS-Express)
+[![Project Page](https://img.shields.io/badge/%20Project%20Page-coming%20soon-darkcyan)]()
+[![Paper](https://img.shields.io/badge/%20Paper%20-coming%20soon-darkcyan)]()
 
 - Compact model size (0.5B)
 - Emotional and paralinguistic controls via \(tags\)
